@@ -1,0 +1,41 @@
+﻿@model List<Supermercado.Models.Elemento>
+
+<h2>Carrito</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Precio</th>
+            <th>Cantidad</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @{
+            double total = 0;
+        }
+
+        @foreach (var e in Model)
+        {
+            var subtotal = e.Cantidad * e.Producto.Precio;
+            total += subtotal;
+            <tr>
+                <td>@e.Producto.Nombre</td>
+                <td>Bs. @e.Producto.Precio</td>
+                <td>@e.Cantidad</td>
+                <td>Bs. @subtotal</td>
+            </tr>
+        }
+
+        <tr>
+            <td colspan="3"><strong>Total:</strong></td>
+            <td><strong>Bs. @total</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<a href="/home/finalizar">Finalizar compra</a>
+
+

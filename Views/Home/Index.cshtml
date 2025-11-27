@@ -1,0 +1,29 @@
+﻿@model List<Supermercado.Models.Producto>
+
+<h2>Productos disponibles</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td><img src="/imagenes/@p.Imagen" width="80" /></td>
+                <td>@p.Nombre</td>
+                <td>Bs. @p.Precio</td>
+                <td>
+                    <a href="/home/comprar/@p.Id">Comprar ahora</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/home/carrito">Ver carrito</a>
